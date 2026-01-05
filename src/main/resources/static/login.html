@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+
+    <title> - 登录</title>
+    
+<script type="text/javascript" src="/layui/layui.js"></script>
+<script type="text/javascript" src="/js/funs.js"></script>
+<style>
+body {
+
+	background-image: url('/js/下载.jpg');
+	background-size: cover;
+	background-repeat: no-repeat;
+	background-color: #f0f0f0;
+
+	align-items: center;
+	justify-content: center;
+	height: 100vh;
+	margin: 0;
+}
+
+.form-control {
+	width: 90%;
+	height: 35px;
+	padding: 10px;
+	margin-bottom: 10px;
+	border: 1px solid #ccc;
+	border-radius: 4px;
+}
+
+.btn {
+	width: 100%;
+	height: 40px;
+	border: none;
+	border-radius: 4px;
+	background-color: #4CAF50;
+	color: white;
+	cursor: pointer;
+}
+
+.btn:hover {
+	background-color: #45a049;
+}
+
+/* Optional: Center the form on the page */
+.col-sm-12 {
+	max-width: 300px;
+	margin: 0 auto;
+	padding: 20px;
+	border: 1px solid #ccc;
+	border-radius: 5px;
+	margin-top: 50px;
+}
+
+.no-margins {
+	text-align: center;
+	color: white;
+}
+</style>
+   
+
+</head>
+
+<body class="signin">
+    <div class="signinpanel">
+        <div class="row">
+            <div class="col-sm-12">
+                <form method="post" >
+                    <h4 class="no-margins">仓库管理系统</h4>
+                    
+                    <input type="text"  name="name" class="form-control uname" placeholder="用户名" />
+                    <input type="password"  name="pass" class="form-control pword m-b" placeholder="密码" />
+                    
+               
+                <button class="btn btn-success btn-block" type="button">登录</button>
+                 </form>
+            </div>
+        </div>
+        
+    </div>
+   <script type="text/javascript">
+   var $;
+   var layer;
+   layui.use(["jquery","layer"],function(){
+	    $=layui.jquery;
+	    layer=layui.layer;
+	    
+	    $("button").click(function(){
+	    	var name=$("[name=name]").val();
+	    	var pass=$("[name=pass]").val(); 
+	    	ajax_post("/User/login",{"name":name,"pass":pass},function(json){
+	    		if(json.status>0){
+	    			location.href="/index.html";
+	    		}else{
+	    			openAlert(json.msg)
+	    		}
+	    	})
+	    })
+	    
+   })
+   </script>
+</body>
+
+</html>

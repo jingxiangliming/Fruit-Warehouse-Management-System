@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link href="/layui/css/layui.css" rel="stylesheet">
+    <script src="/layui/layui.js"></script>
+    <script src="/js/funs.js"></script>
+    <style>
+        .layui-form{
+        padding-right: 10px;
+        }
+    </style>
+</head>
+<body>
+<div class="layui-form" lay-filter="myform">
+<form >
+    <input type="hidden" name="id" value="0">
+    <div class="layui-form-item">
+        <label class="layui-form-label">种植商姓名</label>
+        <div class="layui-input-block">
+            <select name="originator_id"></select>
+        </div>
+    </div>
+
+    <div class="layui-form-item">
+        <label class="layui-form-label">收购水果</label>
+        <div class="layui-input-block">
+            <select name="fruit_id"></select>
+        </div>
+    </div>
+    <div class="layui-form-item">
+        <label class="layui-form-label">仓库姓名</label>
+        <div class="layui-input-block">
+            <select name="warehouse_id"></select>
+        </div>
+    </div>
+    <div class="layui-form-item">
+        <label class="layui-form-label">收购重量(斤)</label>
+        <div class="layui-input-block">
+            <input type="text" name="weight" lay-verify="required" autocomplete="off" placeholder="请输入重量" class="layui-input">
+        </div>
+    </div>
+    <div class="layui-form-item">
+        <label class="layui-form-label">收购单价(元）</label>
+        <div class="layui-input-block">
+            <input type="text" name="unitPrice" lay-verify="required" autocomplete="off" placeholder="请输入单价" class="layui-input">
+        </div>
+    </div>
+
+    <div class="layui-form-item">
+        <div class="layui-input-block">
+            <button type="submit" class="layui-btn" lay-submit="" lay-filter="save">保存</button>
+
+        </div>
+    </div>
+</form>
+</div>
+<script >
+
+var id=getParam("id");
+
+var fm=new LayForm();
+fm.loaded=function(){
+    ajax_list(fm,$("[name=fruit_id]"),"/fruit/getAll")
+    ajax_list(fm,$("[name=originator_id]"),"/Originator/getAll")
+    ajax_list(fm,$("[name=warehouse_id]"),"/Warehouse/getAll")
+    if(id){
+        ajax_get("get?id="+id,function(json){
+            fm.setval(json);
+        })
+    }
+}
+fm.onSubmit=function(field){
+    var url="/Purchase/insert";
+    if(id)url="update"
+    ajax_post(url,field,function(json){
+        if(json.status<0)openAlert(json.msg);
+        else{
+            closeLayer();
+            parent.fresh();
+        }
+    })
+}
+fm.init();
+
+</script>
+</body>
+</html>
